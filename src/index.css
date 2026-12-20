@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+:root {
+  --rose-canvas: #fdf2f5;
+  --rose-canvas-deep: #f8dfe7;
+  --rose-paper: #fff9fb;
+  --rose-envelope: #f3c2d0;
+  --rose-envelope-mid: #eaa8bc;
+  --rose-envelope-dark: #d988a2;
+  --rose-ink: #3b1221;
+  --rose-muted: #763a4e;
+  --rose-accent: #b32650;
+  --rose-accent-hover: #961d42;
+  --rose-gold: #c89b54;
+  --rose-hairline: rgba(139, 44, 74, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rose-canvas);
+    color: var(--rose-ink);
+  }
+
+  body {
+    font-family: "Amiri", Georgia, serif;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 25%, #fff7f9 0%, #fdf2f5 48%, #f7dce5 100%);
+    min-height: 100vh;
+  }
+}
+
+.font-display-en {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-editorial-ar {
+  font-family: "Amiri", Georgia, serif;
+}
+
+/* 3D Envelope Architecture */
+.envelope-perspective {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.envelope-flap--open {
+  transform: rotateX(180deg);
+}
+
+.envelope-letter-preview {
+  transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms ease;
+  will-change: transform, opacity;
+}
+
+.envelope-stage-card {
+  transition: transform 750ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms ease;
+  will-change: transform, opacity;
+}
+
+/* Subtle poetic float for the sealed envelope */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.4deg);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6.2s ease-in-out infinite;
+}
+
+/* Gentle breathing glow around the wax seal */
+@keyframes sealHalo {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.animate-seal-halo {
+  animation: sealHalo 3.2s ease-in-out infinite;
+}
+
+/* Unfolded letter entrance (compositor-only transform & opacity) */
+@keyframes letterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-letter-reveal {
+  animation: letterReveal 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Theatrical Paper Rising UP out of the envelope pocket */
+@keyframes paperRiseOut {
+  0% {
+    transform: translateY(0%) scale(0.94) rotate(0deg);
+    opacity: 0.92;
+  }
+  28% {
+    transform: translateY(-18%) scale(0.97) rotate(-0.8deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translateY(-102%) scale(1.06) rotate(0.6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-88%) scale(1.1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.animate-paper-rise-out {
+  animation: paperRiseOut 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Theatrical Paper Sliding BACK DOWN into the envelope pocket */
+@keyframes paperSlideDown {
+  0% {
+    transform: translateY(-92%) scale(1.08) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-102%) scale(1.05) rotate(-0.6deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translateY(-10%) scale(0.96) rotate(0.4deg);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translateY(0%) scale(0.94) rotate(0deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-paper-slide-down {
+  animation: paperSlideDown 1150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Wax seal gleam & lift when breaking */
+@keyframes waxSealOpen {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -62%) scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -92%) scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-wax-seal-open {
+  animation: waxSealOpen 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Wax seal gentle reappear when resealing */
+@keyframes waxSealClose {
+  0% {
+    transform: translate(-50%, -75%) scale(1.3);
+    opacity: 0;
+  }
+  65% {
+    transform: translate(-50%, -46%) scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-wax-seal-close {
+  animation: waxSealClose 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Soft radiant halo expanding behind the opening envelope */
+@keyframes envelopeAuraBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  45% {
+    opacity: 0.72;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(1.35);
+  }
+}
+
+.animate-envelope-aura {
+  animation: envelopeAuraBurst 1700ms ease-out forwards;
+}
+
+/* Line-by-line poetic fade */
+@keyframes poeticLineFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.animate-poetic-line {
+  opacity: 0;
+  animation: poeticLineFade 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Soft swaying rose garland decoration */
+@keyframes softSway {
+  0%, 100% {
+    transform: rotate(-1.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-4px);
+  }
+}
+
+.animate-soft-sway {
+  animation: softSway 8s ease-in-out infinite;
+}
+
+/* Candle flame flicker */
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.07) rotate(-2deg);
+    opacity: 0.9;
+  }
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 2.1s ease-in-out infinite;
+}
+
+/* Wish bloom entrance */
+@keyframes wishBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+  }
+}
+
+.animate-wish-bloom {
+  animation: wishBloom 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gentle-float,
+  .animate-seal-halo,
+  .animate-soft-sway,
+  .animate-candle-flame {
+    animation: none !important;
+  }
+  .animate-letter-reveal,
+  .animate-poetic-line,
+  .animate-wish-bloom {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .envelope-flap,
+  .envelope-letter-preview,
+  .envelope-stage-card {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Soft textured paper shimmer for the letter card */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(179, 38, 80, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(200, 155, 84, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Deckle-soft drop shadow matching blush palette */
+.shadow-rose-velvet {
+  box-shadow:
+    0 24px 60px -18px rgba(128, 30, 62, 0.24),
+    0 8px 24px -10px rgba(128, 30, 62, 0.14);
+}

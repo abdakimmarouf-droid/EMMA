@@ -1,0 +1,6 @@
+{
+  "name": "Emma — Birthday Letter",
+  "description": "A romantic pink rose birthday letter for Emma with an animated unfolding envelope, falling rose petals, golden sparkles, and gentle music-box audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
